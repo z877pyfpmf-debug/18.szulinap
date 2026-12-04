@@ -17,7 +17,8 @@ body{margin:0;min-height:100vh;color:var(--white);font-family:Nunito,system-ui,s
    radial-gradient(circle at 50% 0%,#ff9ec0,var(--pink) 55%,#e93d7c);
   background-attachment:fixed}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:9}
-
+body.reading #cf{z-index:2}
+  
 /* háttér-dekor */
 .mark{position:fixed;inset:0;display:grid;place-items:center;font-family:Pacifico,cursive;font-size:min(95vw,70vh);line-height:1;color:rgba(255,255,255,.1);pointer-events:none;user-select:none;z-index:0}
 .heart{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear infinite;opacity:0}
@@ -194,10 +195,12 @@ function burst() { if (reduce) return; for (let i = 0; i < 160; i++) { const a =
 burst();
 
 // boríték
+// boríték
 const env = document.getElementById('env'), letter = document.getElementById('letter');
 env.addEventListener('click', () => {
   const open = env.getAttribute('aria-expanded') === 'true';
   env.setAttribute('aria-expanded', String(!open));
+  document.body.classList.toggle('reading', !open);
   setTimeout(() => letter.classList.toggle('open', !open), open ? 0 : 450);
   if (!open) { burst(); setTimeout(() => letter.scrollIntoView({behavior:'smooth', block:'start'}), 900); }
 });
